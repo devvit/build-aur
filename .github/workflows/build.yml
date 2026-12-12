@@ -64,6 +64,14 @@ jobs:
     - name: Build packages
       run: |
         cd /github
+        sudo -u builder git clone https://aur.archlinux.org/vala-panel-appmenu-glib-git.git
+        cd vala-panel-appmenu-glib-git
+        sudo -u builder makepkg --syncdeps --noconfirm
+        sudo pacman -U --noconfirm vala-panel-appmenu-glib*.zst
+
+    - name: Build packages
+      run: |
+        cd /github
         sudo -u builder git clone https://aur.archlinux.org/vala-panel-appmenu-xfce-git.git
         cd vala-panel-appmenu-xfce-git
         echo 'prepare() {' >> PKGBUILD
