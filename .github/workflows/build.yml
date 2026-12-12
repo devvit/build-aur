@@ -3,8 +3,8 @@ name: Build vala-panel-appmenu packages
 
 on:
   push:
-    paths:
-      - '**.js'
+    # paths:
+    #   - '**.js'
   schedule:
     - cron: '0 0 1 * *'
 
@@ -31,19 +31,19 @@ jobs:
     - name: Build packages
       run: |
         cd /github
+        sudo -u builder git clone https://aur.archlinux.org/appmenu-glib-translator-git.git
+        cd appmenu-glib-translator-git
+        sudo -u builder makepkg --syncdeps --noconfirm
+        sudo pacman -U --noconfirm appmenu-glib-translator*.zst
+
+    - name: Build packages
+      run: |
+        cd /github
         sudo -u builder git clone https://aur.archlinux.org/appmenu-gtk-module-git.git
         cd appmenu-gtk-module-git
         perl -pi -e "s/'gtk2'/'gtk2-compat'/g" PKGBUILD
         sudo -u builder makepkg --syncdeps --noconfirm
         sudo pacman -U --noconfirm appmenu-gtk-module*.zst
-
-    - name: Build packages
-      run: |
-        cd /github
-        sudo -u builder git clone https://aur.archlinux.org/appmenu-glib-translator-git.git
-        cd appmenu-glib-translator-git
-        sudo -u builder makepkg --syncdeps --noconfirm
-        sudo pacman -U --noconfirm appmenu-glib-translator*.zst
 
     - name: Build packages
       run: |
