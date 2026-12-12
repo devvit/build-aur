@@ -3,8 +3,8 @@ name: Build vala-panel-appmenu packages
 
 on:
   push:
-    # paths:
-    #   - '**.js'
+    paths:
+      - '**.js'
   schedule:
     - cron: '0 0 1 * *'
 
