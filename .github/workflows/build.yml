@@ -74,10 +74,10 @@ jobs:
         cd /github
         sudo -u builder git clone https://aur.archlinux.org/vala-panel-appmenu-xfce-git.git
         cd vala-panel-appmenu-xfce-git
-        echo 'prepare() {' >> PKGBUILD
-        echo 'cd "${srcdir}/${_pkgbase}"' >> PKGBUILD
-        echo 'perl -pi -e "s/budgie-1.0/budgie-3.0/g" meson.build' >> PKGBUILD
-        echo '}' >> PKGBUILD
+        # echo 'prepare() {' >> PKGBUILD
+        # echo 'cd "${srcdir}/${_pkgbase}"' >> PKGBUILD
+        # echo 'perl -pi -e "s/budgie-1.0/budgie-3.0/g" meson.build' >> PKGBUILD
+        # echo '}' >> PKGBUILD
         sudo -u builder makepkg --syncdeps --noconfirm
 
     - name: Build packages
