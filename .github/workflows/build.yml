@@ -21,7 +21,7 @@ jobs:
       run: |
         pacman -Syu --noconfirm
         pacman -Sy --noconfirm --needed base-devel git meson vala cmake
-        pacman -Sy --noconfirm --needed mate-panel xfce4-panel lxpanel budgie-desktop gobject-introspection
+        pacman -Sy --noconfirm --needed xfce4-panel gobject-introspection
         perl -pi -e 's/\bdebug\b/!debug/ if /^OPTIONS=/' /etc/makepkg.conf
         useradd -m builder
         echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
@@ -96,13 +96,6 @@ jobs:
         cd /github
         sudo -u builder git clone https://aur.archlinux.org/keymapper-git.git
         cd keymapper-git
-        sudo -u builder makepkg --syncdeps --noconfirm
-
-    - name: Build packages
-      run: |
-        cd /github
-        sudo -u builder git clone https://aur.archlinux.org/input-remapper-git.git
-        cd input-remapper-git
         sudo -u builder makepkg --syncdeps --noconfirm
 
     - name: Pack artifacts into zip
